@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Restrepo - Reservas</title>
+  <style>
+    /* ---------- ESTILOS GENERALES ---------- */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0d0d0d;
+      color: #e5e5e5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #3b0066, #6a0dad);
+      color: white;
+      text-align: center;
+      padding: 1.8em 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+
+    nav {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      padding: 0.8em 0;
+      border-bottom: 2px solid #6a0dad;
+    }
+
+    nav a {
+      color: #d8b4fe;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #a855f7;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2em 1em;
+    }
+
+    .reserva {
+      background: #1a1a1a;
+      padding: 2.5em;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(106, 13, 173, 0.3);
+      width: 90%;
+      max-width: 520px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #c77dff;
+      margin-bottom: 1em;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+    }
+
+    label {
+      font-weight: 600;
+      color: #d0a2f7;
+    }
+
+    input, select {
+      padding: 10px;
+      border: 1px solid #6a0dad;
+      border-radius: 8px;
+      font-size: 1em;
+      background: #111;
+      color: #f0e6ff;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #c77dff;
+      box-shadow: 0 0 8px #6a0dad;
+    }
+
+    button {
+      background: linear-gradient(135deg, #6a0dad, #9b5de5);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #7f00ff, #b966ff);
+      transform: scale(1.02);
+    }
+
+    .resultado {
+      margin-top: 1.5em;
+      background: #2a003e;
+      border: 1px solid #9b5de5;
+      border-radius: 10px;
+      padding: 1.2em;
+      display: none;
+      color: #f5eaff;
+      box-shadow: 0 0 10px rgba(155, 93, 229, 0.3);
+    }
+
+    footer {
+      background: #111;
+      color: #a855f7;
+      text-align: center;
+      padding: 1.5em;
+      margin-top: 3em;
+      font-size: 0.9em;
+      border-top: 1px solid #6a0dad;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hotel Restrepo</h1>
+    <p>Elegancia, confort y exclusividad en cada estadía</p>
+  </header>
+
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#">Habitaciones</a>
+    <a href="#">Servicios</a>
+    <a href="#">Reservas</a>
+    <a href="#">Contacto</a>
+  </nav>
+
+  <main>
+    <section class="reserva">
+      <h2>Reserva tu habitación</h2>
+      <form id="formReserva">
+        <label for="nombre">Nombre completo:</label>
+        <input type="text" id="nombre" required>
+
+        <label for="email">Correo electrónico:</label>
+        <input type="email" id="email" required>
+
+        <label for="habitacion">Tipo de habitación:</label>
+        <select id="habitacion" required>
+          <option value="">Selecciona una opción</option>
+          <option value="individual">Individual - $90.000</option>
+          <option value="doble">Doble - $140.000</option>
+          <option value="suite">Suite - $210.000</option>
+        </select>
+
+        <label for="fechaEntrada">Fecha de entrada:</label>
+        <input type="date" id="fechaEntrada" required>
+
+        <label for="fechaSalida">Fecha de salida:</label>
+        <input type="date" id="fechaSalida" required>
+
+        <button type="submit">Confirmar Reserva</button>
+      </form>
+
+      <div class="resultado" id="resultado"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Hotel Restrepo | Desarrollado por Juan Felipe Delgado</p>
+  </footer>
+
+  <script>
+    // ---------- LÓGICA DE RESERVA ----------
+    document.getElementById('formReserva').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value;
+      const email = document.getElementById('email').value;
+      const habitacion = document.getElementById('habitacion').value;
+      const entrada = new Date(document.getElementById('fechaEntrada').value);
+      const salida = new Date(document.getElementById('fechaSalida').value);
+
+      if (salida <= entrada) {
+        alert("⚠️ La fecha de salida debe ser posterior a la de entrada.");
+        return;
+      }
+
+      const dias = (salida - entrada) / (1000 * 60 * 60 * 24);
+      let precioPorDia = 0;
+
+      switch (habitacion) {
+        case 'individual': precioPorDia = 90000; break;
+        case 'doble': precioPorDia = 140000; break;
+        case 'suite': precioPorDia = 210000; break;
+      }
+
+      const total = dias * precioPorDia;
+
+      const resultado = document.getElementById('resultado');
+      resultado.style.display = 'block';
+      resultado.innerHTML = `
+        <h3>✅ Reserva Confirmada</h3>
+        <p><strong>Nombre:</strong> ${nombre}</p>
+        <p><strong>Correo:</strong> ${email}</p>
+        <p><strong>Tipo de habitación:</strong> ${habitacion}</p>
+        <p><strong>Noches:</strong> ${dias}</p>
+        <p><strong>Total a pagar:</strong> $${total.toLocaleString()}</p>
+        <p>¡Gracias por elegir <b>Hotel Restrepo</b>! 🏨</p>
+      `;
+    });
+  </script>
+
+</body>
+</html>
